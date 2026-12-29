@@ -1,0 +1,28 @@
+uv-cache-slim 0.1.0 — scan report (read-only)
+Root    : demo
+Scanned : 2026-12-30T04:00:00+09:00
+Filters : min_mb=5 older_than_days=2
+
+Summary
+  Items                  : 3
+  Estimated reclaimable  : 134.1 MB
+    safe (auto-recreated): 0 B (0 items)
+    caution (rebuild)    : 134.1 MB (3 items)
+  Largest                : legacy/.tox (80.0 MB)
+
+By category
+  CATEGORY      ITEMS       SIZE
+  python-env  1 items    80.0 MB
+  node        1 items    45.0 MB
+  node-build  1 items     9.1 MB
+
+By project
+  PROJECT    ITEMS       SIZE
+  legacy   1 items    80.0 MB
+  web      2 items    54.1 MB
+
+Items
+  SIZE     MODIFIED    STALE  SAFETY   CATEGORY    PATH
+  80.0 MB  2026-07-15  167d   caution  python-env  legacy/.tox
+  45.0 MB  2026-12-26  3d     caution  node        web/node_modules
+  9.1 MB   2026-12-24  5d     caution  node-build  web/.next

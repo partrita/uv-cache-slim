@@ -1,0 +1,292 @@
+{
+  "tool": "uv-cache-slim",
+  "version": "0.1.0",
+  "command": "scan",
+  "root": "demo",
+  "generated_at": "2026-12-30T04:00:00+09:00",
+  "filters": {
+    "min_mb": null,
+    "older_than_days": null,
+    "categories": null,
+    "max_depth": null,
+    "exclude": []
+  },
+  "summary": {
+    "items": 15,
+    "total_bytes": 380120405,
+    "total": "362.5 MB",
+    "safe_bytes": 4758756,
+    "safe_items": 10,
+    "caution_bytes": 375361649,
+    "caution_items": 5,
+    "largest": {
+      "path": "api/.venv",
+      "bytes": 234649692,
+      "size": "223.8 MB"
+    }
+  },
+  "by_category": [
+    {
+      "category": "python-env",
+      "items": 3,
+      "bytes": 318672988,
+      "size": "303.9 MB"
+    },
+    {
+      "category": "node",
+      "items": 1,
+      "bytes": 47185920,
+      "size": "45.0 MB"
+    },
+    {
+      "category": "node-build",
+      "items": 1,
+      "bytes": 9502741,
+      "size": "9.1 MB"
+    },
+    {
+      "category": "build",
+      "items": 3,
+      "bytes": 2842038,
+      "size": "2.7 MB"
+    },
+    {
+      "category": "python-cache",
+      "items": 5,
+      "bytes": 1642286,
+      "size": "1.6 MB"
+    },
+    {
+      "category": "coverage",
+      "items": 2,
+      "bytes": 274432,
+      "size": "268.0 KB"
+    }
+  ],
+  "by_project": [
+    {
+      "project": "api",
+      "items": 10,
+      "bytes": 239408132,
+      "size": "228.3 MB"
+    },
+    {
+      "project": "legacy",
+      "items": 2,
+      "bytes": 84023296,
+      "size": "80.1 MB"
+    },
+    {
+      "project": "web",
+      "items": 2,
+      "bytes": 56688661,
+      "size": "54.1 MB"
+    },
+    {
+      "project": "(root)",
+      "items": 1,
+      "bytes": 316,
+      "size": "316 B"
+    }
+  ],
+  "items": [
+    {
+      "path": "api/.venv",
+      "name": ".venv",
+      "project": "api",
+      "category": "python-env",
+      "safety": "caution",
+      "bytes": 234649692,
+      "files": 11,
+      "last_modified": "2026-12-28T10:00:00Z",
+      "stale_days": 1,
+      "kind": "dir",
+      "recreate": "uv sync  (or: python -m venv .venv && pip install -r requirements.txt)"
+    },
+    {
+      "path": "legacy/.tox",
+      "name": ".tox",
+      "project": "legacy",
+      "category": "python-env",
+      "safety": "caution",
+      "bytes": 83888128,
+      "files": 3,
+      "last_modified": "2026-07-15T10:00:00Z",
+      "stale_days": 167,
+      "kind": "dir",
+      "recreate": "tox --recreate"
+    },
+    {
+      "path": "web/node_modules",
+      "name": "node_modules",
+      "project": "web",
+      "category": "node",
+      "safety": "caution",
+      "bytes": 47185920,
+      "files": 5,
+      "last_modified": "2026-12-26T18:00:00Z",
+      "stale_days": 3,
+      "kind": "dir",
+      "recreate": "npm ci  (or: pnpm install / yarn install)"
+    },
+    {
+      "path": "web/.next",
+      "name": ".next",
+      "project": "web",
+      "category": "node-build",
+      "safety": "caution",
+      "bytes": 9502741,
+      "files": 4,
+      "last_modified": "2026-12-24T16:00:00Z",
+      "stale_days": 5,
+      "kind": "dir",
+      "recreate": "npm run build"
+    },
+    {
+      "path": "api/dist",
+      "name": "dist",
+      "project": "api",
+      "category": "build",
+      "safety": "safe",
+      "bytes": 2831155,
+      "files": 2,
+      "last_modified": "2026-12-05T14:30:00Z",
+      "stale_days": 24,
+      "kind": "dir",
+      "recreate": "python -m build  /  uv build"
+    },
+    {
+      "path": "api/.mypy_cache",
+      "name": ".mypy_cache",
+      "project": "api",
+      "category": "python-cache",
+      "safety": "safe",
+      "bytes": 1577003,
+      "files": 3,
+      "last_modified": "2026-12-22T18:00:00Z",
+      "stale_days": 7,
+      "kind": "dir",
+      "recreate": "recreated automatically by mypy"
+    },
+    {
+      "path": "api/htmlcov",
+      "name": "htmlcov",
+      "project": "api",
+      "category": "coverage",
+      "safety": "safe",
+      "bytes": 151552,
+      "files": 3,
+      "last_modified": "2026-12-18T15:00:00Z",
+      "stale_days": 11,
+      "kind": "dir",
+      "recreate": "pytest --cov"
+    },
+    {
+      "path": "legacy/venv",
+      "name": "venv",
+      "project": "legacy",
+      "category": "python-env",
+      "safety": "caution",
+      "bytes": 135168,
+      "files": 2,
+      "last_modified": "2026-08-02T09:00:00Z",
+      "stale_days": 149,
+      "kind": "dir",
+      "recreate": "python -m venv venv && pip install -r requirements.txt"
+    },
+    {
+      "path": "api/.coverage",
+      "name": ".coverage",
+      "project": "api",
+      "category": "coverage",
+      "safety": "safe",
+      "bytes": 122880,
+      "files": 1,
+      "last_modified": "2026-12-18T15:00:00Z",
+      "stale_days": 11,
+      "kind": "file",
+      "recreate": "pytest --cov"
+    },
+    {
+      "path": "api/app/__pycache__",
+      "name": "__pycache__",
+      "project": "api",
+      "category": "python-cache",
+      "safety": "safe",
+      "bytes": 49152,
+      "files": 3,
+      "last_modified": "2026-10-12T08:15:00Z",
+      "stale_days": 78,
+      "kind": "dir",
+      "recreate": "recreated automatically on next import"
+    },
+    {
+      "path": "api/.pytest_cache",
+      "name": ".pytest_cache",
+      "project": "api",
+      "category": "python-cache",
+      "safety": "safe",
+      "bytes": 12700,
+      "files": 3,
+      "last_modified": "2026-12-18T15:00:00Z",
+      "stale_days": 11,
+      "kind": "dir",
+      "recreate": "recreated automatically by pytest"
+    },
+    {
+      "path": "api/build",
+      "name": "build",
+      "project": "api",
+      "category": "build",
+      "safety": "safe",
+      "bytes": 7680,
+      "files": 2,
+      "last_modified": "2026-12-05T14:25:00Z",
+      "stale_days": 24,
+      "kind": "dir",
+      "recreate": "python -m build  /  uv build"
+    },
+    {
+      "path": "api/api.egg-info",
+      "name": "api.egg-info",
+      "project": "api",
+      "category": "build",
+      "safety": "safe",
+      "bytes": 3203,
+      "files": 3,
+      "last_modified": "2026-11-20T09:05:00Z",
+      "stale_days": 39,
+      "kind": "dir",
+      "recreate": "pip install -e .  (or: uv sync)"
+    },
+    {
+      "path": "api/.ruff_cache",
+      "name": ".ruff_cache",
+      "project": "api",
+      "category": "python-cache",
+      "safety": "safe",
+      "bytes": 3115,
+      "files": 2,
+      "last_modified": "2026-12-15T09:00:00Z",
+      "stale_days": 14,
+      "kind": "dir",
+      "recreate": "recreated automatically by ruff"
+    },
+    {
+      "path": ".pytest_cache",
+      "name": ".pytest_cache",
+      "project": "(root)",
+      "category": "python-cache",
+      "safety": "safe",
+      "bytes": 316,
+      "files": 1,
+      "last_modified": "2026-12-29T12:00:00Z",
+      "stale_days": 0,
+      "kind": "dir",
+      "recreate": "recreated automatically by pytest"
+    }
+  ],
+  "scanned_dirs": 6,
+  "skipped_symlinks": 0,
+  "errors": []
+}

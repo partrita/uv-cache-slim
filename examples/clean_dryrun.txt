@@ -1,0 +1,28 @@
+uv-cache-slim 0.1.0 — clean plan (DRY RUN — nothing deleted)
+Root    : demo
+Scanned : 2026-12-30T04:00:00+09:00
+Filters : none
+Selected: 15 item(s) · 362.5 MB reclaimable (safe 4.5 MB, caution 358.0 MB)
+
+Commands (review before running)
+  rm -rf -- demo/api/.venv  # recreate: uv sync  (or: python -m venv .venv && pip install -r requirements.txt)
+  rm -rf -- demo/legacy/.tox  # recreate: tox --recreate
+  rm -rf -- demo/web/node_modules  # recreate: npm ci  (or: pnpm install / yarn install)
+  rm -rf -- demo/web/.next  # recreate: npm run build
+  rm -rf -- demo/api/dist  # recreate: python -m build  /  uv build
+  rm -rf -- demo/api/.mypy_cache  # recreate: recreated automatically by mypy
+  rm -rf -- demo/api/htmlcov  # recreate: pytest --cov
+  rm -rf -- demo/legacy/venv  # recreate: python -m venv venv && pip install -r requirements.txt
+  rm -rf -- demo/api/.coverage  # recreate: pytest --cov
+  rm -rf -- demo/api/app/__pycache__  # recreate: recreated automatically on next import
+  rm -rf -- demo/api/.pytest_cache  # recreate: recreated automatically by pytest
+  rm -rf -- demo/api/build  # recreate: python -m build  /  uv build
+  rm -rf -- demo/api/api.egg-info  # recreate: pip install -e .  (or: uv sync)
+  rm -rf -- demo/api/.ruff_cache  # recreate: recreated automatically by ruff
+  rm -rf -- demo/.pytest_cache  # recreate: recreated automatically by pytest
+
+Notes
+  - Recreate hints follow each command as a shell comment.
+  - To also clear uv's shared package cache (outside this scan root): uv cache clean
+
+Nothing was deleted. Re-run with --apply to remove these paths.

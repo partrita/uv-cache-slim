@@ -1,0 +1,21 @@
+uv-cache-slim 0.1.0 — clean report (APPLIED)
+Root    : demo
+Scanned : 2026-12-30T04:00:00+09:00
+Filters : none
+Applied : 15 removed, 0 failed · 362.5 MB freed
+
+  REMOVED   223.8 MB  api/.venv  — recreate: uv sync  (or: python -m venv .venv && pip install -r requirements.txt)
+  REMOVED    80.0 MB  legacy/.tox  — recreate: tox --recreate
+  REMOVED    45.0 MB  web/node_modules  — recreate: npm ci  (or: pnpm install / yarn install)
+  REMOVED     9.1 MB  web/.next  — recreate: npm run build
+  REMOVED     2.7 MB  api/dist  — recreate: python -m build  /  uv build
+  REMOVED     1.5 MB  api/.mypy_cache  — recreate: recreated automatically by mypy
+  REMOVED   148.0 KB  api/htmlcov  — recreate: pytest --cov
+  REMOVED   132.0 KB  legacy/venv  — recreate: python -m venv venv && pip install -r requirements.txt
+  REMOVED   120.0 KB  api/.coverage  — recreate: pytest --cov
+  REMOVED    48.0 KB  api/app/__pycache__  — recreate: recreated automatically on next import
+  REMOVED    12.4 KB  api/.pytest_cache  — recreate: recreated automatically by pytest
+  REMOVED     7.5 KB  api/build  — recreate: python -m build  /  uv build
+  REMOVED     3.1 KB  api/api.egg-info  — recreate: pip install -e .  (or: uv sync)
+  REMOVED     3.0 KB  api/.ruff_cache  — recreate: recreated automatically by ruff
+  REMOVED      316 B  .pytest_cache  — recreate: recreated automatically by pytest

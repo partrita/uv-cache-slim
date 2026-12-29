@@ -1,0 +1,21 @@
+uv-cache-slim 0.1.0 — artifact catalog (14 rules)
+
+  PATTERN        CATEGORY      SAFETY   KIND  RECREATE
+  .venv          python-env    caution  dir   uv sync  (or: python -m venv .venv && pip install -r requirements.txt)
+  venv           python-env    caution  dir   python -m venv venv && pip install -r requirements.txt
+  .tox           python-env    caution  dir   tox --recreate
+  __pycache__    python-cache  safe     dir   recreated automatically on next import
+  .pytest_cache  python-cache  safe     dir   recreated automatically by pytest
+  .ruff_cache    python-cache  safe     dir   recreated automatically by ruff
+  .mypy_cache    python-cache  safe     dir   recreated automatically by mypy
+  build          build         safe     dir   python -m build  /  uv build
+  dist           build         safe     dir   python -m build  /  uv build
+  *.egg-info     build         safe     dir   pip install -e .  (or: uv sync)
+  node_modules   node          caution  dir   npm ci  (or: pnpm install / yarn install)
+  .next          node-build    caution  dir   npm run build
+  htmlcov        coverage      safe     dir   pytest --cov
+  .coverage      coverage      safe     file  pytest --cov
+
+Categories: python-env, python-cache, build, node, node-build, coverage
+Safety: safe = recreated automatically at little cost; caution = needs dependency install or rebuild
+Sizes are apparent sizes (st_size); symlinks are never followed or counted.

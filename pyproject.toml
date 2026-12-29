@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uv-cache-slim"
+version = "0.1.0"
+description = "Scan Python/JS project trees for regenerable caches and build artifacts (.venv, __pycache__, node_modules, dist, ...) and show a read-only cleanup plan; zero-dependency Python CLI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Kim Taeyun" }]
+keywords = [
+    "uv",
+    "cache",
+    "cleanup",
+    "disk-usage",
+    "venv",
+    "node-modules",
+    "developer-tools",
+    "cli",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Filesystems",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+uv-cache-slim = "uv_cache_slim.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/partrita/uv-cache-slim"
+Repository = "https://github.com/partrita/uv-cache-slim"
+Issues = "https://github.com/partrita/uv-cache-slim/issues"
+Changelog = "https://github.com/partrita/uv-cache-slim/releases"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uv_cache_slim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 114
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

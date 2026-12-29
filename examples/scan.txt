@@ -1,0 +1,45 @@
+uv-cache-slim 0.1.0 — scan report (read-only)
+Root    : demo
+Scanned : 2026-12-30T04:00:00+09:00
+Filters : none
+
+Summary
+  Items                  : 15
+  Estimated reclaimable  : 362.5 MB
+    safe (auto-recreated): 4.5 MB (10 items)
+    caution (rebuild)    : 358.0 MB (5 items)
+  Largest                : api/.venv (223.8 MB)
+
+By category
+  CATEGORY        ITEMS       SIZE
+  python-env    3 items   303.9 MB
+  node          1 items    45.0 MB
+  node-build    1 items     9.1 MB
+  build         3 items     2.7 MB
+  python-cache  5 items     1.6 MB
+  coverage      2 items   268.0 KB
+
+By project
+  PROJECT     ITEMS       SIZE
+  api      10 items   228.3 MB
+  legacy    2 items    80.1 MB
+  web       2 items    54.1 MB
+  (root)    1 items      316 B
+
+Items
+  SIZE      MODIFIED    STALE  SAFETY   CATEGORY      PATH
+  223.8 MB  2026-12-28  1d     caution  python-env    api/.venv
+  80.0 MB   2026-07-15  167d   caution  python-env    legacy/.tox
+  45.0 MB   2026-12-26  3d     caution  node          web/node_modules
+  9.1 MB    2026-12-24  5d     caution  node-build    web/.next
+  2.7 MB    2026-12-05  24d    safe     build         api/dist
+  1.5 MB    2026-12-22  7d     safe     python-cache  api/.mypy_cache
+  148.0 KB  2026-12-18  11d    safe     coverage      api/htmlcov
+  132.0 KB  2026-08-02  149d   caution  python-env    legacy/venv
+  120.0 KB  2026-12-18  11d    safe     coverage      api/.coverage
+  48.0 KB   2026-10-12  78d    safe     python-cache  api/app/__pycache__
+  12.4 KB   2026-12-18  11d    safe     python-cache  api/.pytest_cache
+  7.5 KB    2026-12-05  24d    safe     build         api/build
+  3.1 KB    2026-11-20  39d    safe     build         api/api.egg-info
+  3.0 KB    2026-12-15  14d    safe     python-cache  api/.ruff_cache
+  316 B     2026-12-29  0d     safe     python-cache  .pytest_cache
