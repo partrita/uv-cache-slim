@@ -7,7 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - **Rewritten in pure Rust** — the CLI is now a single statically linked binary (x86_64 Linux musl,
-  657,400 B / 0.66 MB, stripped) with **zero dependencies**, no Python runtime, no libc and no C
+  660,120 B / 0.66 MB, stripped) with **zero dependencies**, no Python runtime, no libc and no C
   compiler needed. The v0.1.0 Python implementation remains in git history at tag `v0.1.0`.
 - CLI parity preserved 1:1: every command and flag (`scan`, `clean`, `rules`, `version`, the default
   `scan` subcommand, `--min-mb`, `--older-than-days`, `--category`, `--max-depth`, `--exclude`,
