@@ -1,4 +1,4 @@
-uv-cache-slim 0.1.0 — artifact catalog (14 rules)
+uv-cache-slim 0.2.0 — artifact catalog (14 rules)
 
   PATTERN        CATEGORY      SAFETY   KIND  RECREATE
   .venv          python-env    caution  dir   uv sync  (or: python -m venv .venv && pip install -r requirements.txt)

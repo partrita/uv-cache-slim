@@ -1,4 +1,4 @@
-uv-cache-slim 0.1.0 — clean plan (DRY RUN — nothing deleted)
+uv-cache-slim 0.2.0 — clean plan (DRY RUN — nothing deleted)
 Root    : demo
 Scanned : 2026-12-30T04:00:00+09:00
 Filters : none

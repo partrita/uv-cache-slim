@@ -1,4 +1,9 @@
-# Python
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock.orig
+
+# Python (legacy v0.1.0 baseline lives at tag v0.1.0)
 __pycache__/
 *.py[cod]
 .venv/

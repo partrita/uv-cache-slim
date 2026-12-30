@@ -13,11 +13,16 @@ NOW="2026-12-30T04:00:00+09:00"
 
 if [ -n "${UV_CACHE_SLIM_BIN:-}" ]; then
   BIN="$UV_CACHE_SLIM_BIN"
-elif command -v uv-cache-slim >/dev/null 2>&1; then
-  BIN="uv-cache-slim"
+elif [ -x "$ROOT/target/release/uv-cache-slim" ]; then
+  BIN="$ROOT/target/release/uv-cache-slim"
+elif [ -x "$ROOT/target/x86_64-unknown-linux-musl/release/uv-cache-slim" ]; then
+  BIN="$ROOT/target/x86_64-unknown-linux-musl/release/uv-cache-slim"
+elif command -v cargo >/dev/null 2>&1; then
+  cargo build --release --quiet --manifest-path "$ROOT/Cargo.toml"
+  BIN="$ROOT/target/release/uv-cache-slim"
 else
-  BIN="$PY -m uv_cache_slim"
-  export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+  echo "::error::no uv-cache-slim binary found — set UV_CACHE_SLIM_BIN or run 'cargo build --release'" >&2
+  exit 1
 fi
 
 run() { $BIN "$@"; }

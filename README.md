@@ -2,21 +2,23 @@
 
 [![CI](https://github.com/partrita/uv-cache-slim/actions/workflows/ci.yml/badge.svg)](https://github.com/partrita/uv-cache-slim/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/partrita/uv-cache-slim?color=blue)](https://github.com/partrita/uv-cache-slim/releases)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
-[![dependencies: none](https://img.shields.io/badge/dependencies-none*-brightgreen.svg)](pyproject.toml)
+[![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg?logo=rust&logoColor=white)](Cargo.toml)
+[![pure Rust](https://img.shields.io/badge/pure%20Rust-single%20binary-brightgreen.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 **Three gigabytes of `node_modules`, `.venv` and `__pycache__` are hiding in your projects folder —
 and you are not sure which ones you still need.**
 
-`uv-cache-slim` walks a directory tree **offline and read-only by default**, finds regenerable
-cache/build artifacts, and shows how much disk space you could get back — by **category**, by
+`uv-cache-slim` **v0.2.0 — a pure Rust rewrite (single static binary)** — walks a directory tree
+**offline and read-only by default**, finds regenerable cache/build artifacts, and shows how much disk space you could get back — by **category**, by
 **project**, and by **artifact** — with apparent size, last-modified date, stale days and a
 `safe` / `caution` rating. `clean` only prints a deletion plan (`rm -rf` commands plus a recreate
 hint and the `uv cache clean` hint) unless you pass `--apply`, which deletes only paths proven to
 sit inside the scan root and never follows symlinks.
 
-<sub>`*` no runtime dependencies on Python 3.10+ — standard library only, fully offline, nothing is uploaded anywhere.</sub>
+<sub>v0.2.0 is a pure Rust rewrite of the v0.1.0 Python CLI (the Python baseline is preserved at git tag `v0.1.0`).
+The Rust crate has **zero dependencies** — no C compiler, no Python runtime, no libc (the release asset is a
+~0.66 MB statically linked x86_64 Linux musl binary). Everything is processed offline; nothing is uploaded anywhere.</sub>
 
 ## What it finds
 
@@ -45,17 +47,25 @@ sit inside the scan root and never follows symlinks.
 
 ## Install
 
-No install needed — run straight from git with [`uvx`](https://docs.astral.sh/uv/):
+**Prebuilt static binary (Linux x86_64, musl — no libc, no Python):** download the
+`uv-cache-slim-x86_64-unknown-linux-musl` asset from the
+[v0.2.0 release](https://github.com/partrita/uv-cache-slim/releases/tag/v0.2.0), `chmod +x` it and run it:
 
 ```bash
-uvx --from git+https://github.com/partrita/uv-cache-slim uv-cache-slim scan .
+curl -LO https://github.com/partrita/uv-cache-slim/releases/download/v0.2.0/uv-cache-slim-x86_64-unknown-linux-musl
+chmod +x uv-cache-slim-x86_64-unknown-linux-musl
+mv uv-cache-slim-x86_64-unknown-linux-musl ~/.local/bin/uv-cache-slim
+uv-cache-slim scan .
 ```
 
-Or install it:
+**From source** (Rust 1.80+):
 
 ```bash
-pip install git+https://github.com/partrita/uv-cache-slim
-# PyPI release is planned — until then install from git (or clone + pip install -e .)
+git clone https://github.com/partrita/uv-cache-slim && cd uv-cache-slim
+cargo build --release            # target/release/uv-cache-slim
+# or a fully static musl build:
+rustup target add x86_64-unknown-linux-musl
+cargo build --release --target x86_64-unknown-linux-musl
 ```
 
 ## Quick start
@@ -134,12 +144,12 @@ uv-cache-slim scan ~/work --format json --output cache-report.json
 
 `examples/build_demo_tree.py` builds a deterministic fake workspace (three projects: `api`, `web`,
 `legacy`, plus a root-level `.pytest_cache`; sparse files with fixed apparent sizes and fixed UTC
-mtimes). `examples/run_demo.sh` runs the CLI with `--now 2026-12-30T04:00:00+09:00` and regenerates
+mtimes). `examples/run_demo.sh` runs the Rust CLI with `--now 2026-12-30T04:00:00+09:00` and regenerates
 every committed output byte-for-byte; CI verifies `git diff --exit-code -- examples/`.
 
 ```text
 $ uv-cache-slim scan demo --now 2026-12-30T04:00:00+09:00
-uv-cache-slim 0.1.0 — scan report (read-only)
+uv-cache-slim 0.2.0 — scan report (read-only)
 Root    : demo
 Scanned : 2026-12-30T04:00:00+09:00
 Filters : none
@@ -209,7 +219,7 @@ Clean — dry-run plan by default (`examples/clean_dryrun.txt`):
 
 ```text
 $ uv-cache-slim clean demo --now 2026-12-30T04:00:00+09:00
-uv-cache-slim 0.1.0 — clean plan (DRY RUN — nothing deleted)
+uv-cache-slim 0.2.0 — clean plan (DRY RUN — nothing deleted)
 Root    : demo
 Scanned : 2026-12-30T04:00:00+09:00
 Filters : none
@@ -232,7 +242,7 @@ Clean — after `--apply` on a fresh copy of the same tree (`examples/clean_appl
 
 ```text
 $ uv-cache-slim clean demo --now 2026-12-30T04:00:00+09:00 --apply
-uv-cache-slim 0.1.0 — clean report (APPLIED)
+uv-cache-slim 0.2.0 — clean report (APPLIED)
 Root    : demo
 Scanned : 2026-12-30T04:00:00+09:00
 Filters : none
@@ -254,8 +264,9 @@ with `bytes` + human `size`, `last_modified`, `stale_days`, `recreate`, `filters
 ```yaml
 - name: Cache-size gate + report
   run: |
-    uvx --from git+https://github.com/partrita/uv-cache-slim uv-cache-slim scan . \
-      --fail-over-mb 1024 --format markdown --output cache-report.md
+    curl -Ls https://github.com/partrita/uv-cache-slim/releases/download/v0.2.0/uv-cache-slim-x86_64-unknown-linux-musl \
+      -o /usr/local/bin/uv-cache-slim && chmod +x /usr/local/bin/uv-cache-slim
+    uv-cache-slim scan . --fail-over-mb 1024 --format markdown --output cache-report.md
     cat cache-report.md >> "$GITHUB_STEP_SUMMARY"
 ```
 
@@ -295,6 +306,35 @@ git push
 - Unreadable subdirectories are recorded under `Warnings` / `errors` and the scan continues.
 - `uv cache clean` clears uv's shared global package cache, which is outside any scan root —
   the tool only prints that hint; it never runs it.
+- **Rust rewrite notes (v0.2.0)**: a zero-dependency Rust crate. The walker uses `DirEntry::file_type`
+  (readdir `d_type`, no extra `lstat`), Python `fnmatchcase`-compatible glob matching is implemented
+  in-crate with pre-compiled patterns, ISO-8601 `--now` parsing / fixed-offset formatting mirrors
+  `datetime.fromisoformat` / `isoformat(timespec="seconds")`, and JSON reports are written with a
+  Python-compatible serializer (insertion order, `:`/`, ` default separators, 2-space indent).
+  A 81-case Python-v0.1.0-vs-Rust-v0.2.0 parity harness produces byte-identical stdout, stderr,
+  exit codes and resulting file trees (only the embedded version string was normalised to `0.1.0`).
+  Only long options must be spelled out (argparse's unambiguous-prefix abbreviation is not supported).
+
+## Benchmarks — Python v0.1.0 vs Rust v0.2.0
+
+Warm median of 3 runs, byte-identical output verified on every run (stdout and exit code; only the
+embedded version string is normalised). Synthetic deterministic project tree (seed 20261230): 140
+projects with deep nesting — 10,713 files, 5,127 directories, 1,613 artifacts (`.venv`, `__pycache__`,
+`.pytest_cache`/`.ruff_cache`/`.mypy_cache`, `dist`, `build`, `*.egg-info`, `htmlcov`, `.coverage`,
+`node_modules`, `.next`, `.tox`), 649 MB apparent size. The workload is dominated by filesystem
+metadata syscalls, so the speed-up is modest. Scripts and raw results live in
+`work/rust-migration/benchmarks/` of the workspace that built this release.
+
+| Workload | Python v0.1.0 | Rust v0.2.0 | Speed-up |
+|---|---:|---:|---:|
+| `scan` bench_tree, text (134 KB output) | 0.101 s | 0.052 s | **1.9×** |
+| `scan` bench_tree, JSON (588 KB output) | 0.106 s | 0.054 s | **2.0×** |
+| `scan` bench_tree, Markdown (192 KB output) | 0.099 s | 0.051 s | **2.0×** |
+| `scan` bench_tree `--min-mb 1 --older-than-days 7`, JSON | 0.090 s | 0.054 s | **1.7×** |
+| `scan` bench_tree `--category python-cache --category build --exclude '*/vendor'` | 0.080 s | 0.038 s | **2.1×** |
+| `scan` bench_tree `--max-depth 4`, JSON | 0.090 s | 0.042 s | **2.1×** |
+| `clean` bench_tree (dry-run, text) | 0.094 s | 0.053 s | **1.8×** |
+| `clean` bench_tree (dry-run, JSON, 737 KB output) | 0.111 s | 0.055 s | **2.0×** |
 
 ## Roadmap
 
@@ -303,16 +343,15 @@ git push
 - [ ] `--json` diff mode against a previous report to track cache growth over time
 - [ ] Optional `--follow-symlinks-report` that lists (but never deletes) symlinked artifacts
 - [ ] Windows path/junction checks in the deletion guard
-- [ ] PyPI release and `uvx uv-cache-slim` shorthand
 
 ## Development
 
 ```bash
-uv venv && uv pip install -e ".[dev]"
-pytest                      # 116 tests
-ruff check .
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test                  # 115 tests (unit + CLI + bundled demo)
 bash examples/run_demo.sh   # regenerate examples/ (then `git diff --exit-code -- examples/`)
-uv build                    # wheel + sdist
+cargo build --release       # target/release/uv-cache-slim
 ```
 
 ## License

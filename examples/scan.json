@@ -1,6 +1,6 @@
 {
   "tool": "uv-cache-slim",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "command": "scan",
   "root": "demo",
   "generated_at": "2026-12-30T04:00:00+09:00",
